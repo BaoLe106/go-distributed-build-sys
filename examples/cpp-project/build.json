@@ -1,0 +1,50 @@
+{
+    "name": "cpp-prototype",
+    "rootDir": "examples/cpp-project",
+    "targets": [
+        {
+            "name": "lib",
+            "deps": [],
+            "sources": [
+                "src/lib.cpp",
+                "src/lib.h"
+            ],
+            "command": "g++",
+            "args": [
+                "-c",
+                "src/lib.cpp",
+                "-o",
+                "out/lib.o"
+            ],
+            "output": "out/lib.o",
+            "workDir": ".",
+            "env": {
+                "CXXFLAGS": "-O2"
+            },
+            "cacheable": true
+        },
+        {
+            "name": "app",
+            "deps": [
+                "lib"
+            ],
+            "sources": [
+                "src/main.cpp",
+                "src/lib.h"
+            ],
+            "command": "g++",
+            "args": [
+                "src/main.cpp",
+                "out/lib.o",
+                "-o",
+                "out/app"
+            ],
+            "output": "out/app",
+            "workDir": ".",
+            "env": {
+                "CXXFLAGS": "-O2"
+            },
+            "cacheable": true
+        }
+    ]
+}
